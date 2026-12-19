@@ -1,19 +1,22 @@
 # candle-cpu-fast
 
-Windows launcher scripts for running quantized GGUF models locally on CPU with `huggingface/candle`.
-
-## Repository status
-This repository contains launcher scripts (`.bat`) only. Custom AVX2 kernel patches are not included here; to reproduce or measure local CPU throughput, use [`llm-bench-cpu`](https://github.com/Pqyne/llm-bench-cpu).
+Windows launcher scripts and a reproducible `RAYON_NUM_THREADS` benchmark helper for running quantized GGUF models locally on CPU with `huggingface/candle`.
 
 ## Quick Start (Windows)
 1. Double-click `run_smollm2_fast.bat` (sets `RAYON_NUM_THREADS=6`).
 
-## Run any local GGUF model
-```powershell
-$env:RAYON_NUM_THREADS=6
-.\target\release\examples\quantized.exe --model "C:\path\to\model.gguf" --tokenizer "C:\path\to\tokenizer.json" --prompt "Write your prompt here"
+## Reproducible thread-count benchmark
+```bash
+# Dry run (no binary required)
+python benchmark.py --mock
+
+# Sweep RAYON_NUM_THREADS across a real candle binary
+python benchmark.py --threads 2,4,6,8 --cmd "quantized.exe --model model.gguf --tokenizer tokenizer.json --prompt \"Hello\""
 ```
 
-## Notes
-- Set `RAYON_NUM_THREADS` to match your physical CPU cores.
-- Record CPU model, RAM, model quantization, prompt length, and average `tokens/sec` across multiple runs when comparing results.
+For full OpenAI-compatible/Ollama/LM Studio throughput benchmarking (`TTFT`, `tokens/sec`), use [`llm-bench-cpu`](https://github.com/Pqyne/llm-bench-cpu).
+
+## Tests
+```bash
+python -m unittest discover -s tests -v
+```

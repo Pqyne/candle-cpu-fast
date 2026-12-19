@@ -69,8 +69,14 @@ def main() -> int:
     args = build_parser().parse_args()
 
     if not args.mock and not args.cmd.strip():
-        print("Error: provide --cmd or use --mock.", file=sys.stderr)
-        return 2
+        if sys.stdin.isatty():
+            entered = input("Enter candle command to benchmark (or press Enter for mock run): ").strip()
+            if entered:
+                args.cmd = entered
+            else:
+                args.mock = True
+        else:
+            args.mock = True
 
     thread_list = [int(x.strip()) for x in args.threads.split(",") if x.strip().isdigit() and int(x.strip()) > 0]
     if not thread_list:

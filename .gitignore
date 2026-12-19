@@ -1,1 +1,4 @@
 candle/
+
+__pycache__/
+*.py[cod]

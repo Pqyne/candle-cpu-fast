@@ -20,3 +20,6 @@ For full OpenAI-compatible/Ollama/LM Studio throughput benchmarking (`TTFT`, `to
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+## License
+MIT
